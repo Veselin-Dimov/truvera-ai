@@ -17,6 +17,10 @@ function showChatPin(chatItem, isPinned) {
     pinChatButton.setAttribute("aria-label", buttonName);
 }
 
+function hidePinError() {
+    chatPinError.hidden = true;
+}
+
 async function changeChatPin(chat, chatItem) {
     const isPinned = isChatPinned(chatItem);
     let action = "pin";
@@ -24,8 +28,6 @@ async function changeChatPin(chat, chatItem) {
     if (isPinned) {
         action = "unpin";
     }
-
-    chatPinError.hidden = true;
 
     try {
         const response = await sendAuthorizedRequest("PATCH", "/chats/" + chat.chat_id + "/" + action);

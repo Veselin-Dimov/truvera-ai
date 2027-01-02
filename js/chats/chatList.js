@@ -85,14 +85,13 @@ function removeChatItem(chat, chatItem) {
 }
 
 async function loadChats() {
+    chatListEmpty.hidden = isLoggedIn();
     await profileLoading;
 
     if (!isLoggedIn()) {
         chatListEmpty.textContent = "Guest chats are not saved.";
         return;
     }
-
-    chatListEmpty.hidden = true;
 
     try {
         const response = await sendAuthorizedRequest("GET", "/chats/all");
@@ -137,4 +136,6 @@ async function createChat(title) {
 const chatsLoading = loadChats();
 
 newChatButton.addEventListener("click", closeChat);
+newChatButton.addEventListener("click", hidePinError);
+chatList.addEventListener("click", hidePinError);
 window.addEventListener("resize", () => showTitle(chatTitle, chatTitle.title));
